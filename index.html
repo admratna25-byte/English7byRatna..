@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIMPLE PRESENT TENSE – INTERACTIVE LEARNING | Kelas VII</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Library ringan SheetJS untuk ekspor Excel (.xlsx) langsung di browser -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" defer></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Skip Link untuk Aksesibilitas Keyboard -->
+  <a href="#mainContent" class="skip-link">Langsung ke Konten Utama</a>
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="navbar" role="banner">
+    <div class="nav-container">
+      <div class="brand" onclick="navigateTo('home')" role="button" tabindex="0" aria-label="Kembali ke Home">
+        <span class="brand-badge">VII</span>
+        <div class="brand-text">
+          <strong>Simple Present</strong>
+          <small>SMP IT Fajar Ilahi</small>
+        </div>
+      </div>
+
+      <button
+        id="hamburgerBtn"
+        class="hamburger-btn"
+        aria-label="Buka Menu Navigasi"
+        aria-expanded="false"
+        aria-controls="navMenu"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav id="navMenu" class="nav-menu" aria-label="Menu Utama">
+        <button class="nav-item active" data-target="home">🏠 HOME</button>
+        <button class="nav-item" data-target="objectives">🎯 LEARNING OBJECTIVES</button>
+        <button class="nav-item" data-target="learn">📚 LET'S LEARN</button>
+        <button class="nav-item" data-target="practice">✏️ PRACTICE</button>
+        <button class="nav-item" data-target="game">🎮 GRAMMAR GAME</button>
+        <button class="nav-item" data-target="quiz">📝 QUIZ</button>
+        <button class="nav-item" data-target="reflection">💭 REFLECTION</button>
+        <button class="nav-item" data-target="result">🏆 RESULT</button>
+        <button class="nav-item nav-teacher" data-target="dashboard">📊 TEACHER DASHBOARD</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT AREA -->
+  <main id="mainContent" class="container" role="main">
+    <!-- ==================== 1. HOME ==================== -->
+    <section id="sec-home" class="page-section active" aria-labelledby="heroTitle">
+      <div class="hero-card">
+        <div class="hero-pill">Kurikulum Merdeka • Bahasa Inggris Kelas VII</div>
+        <h1 id="heroTitle" class="hero-title">SIMPLE PRESENT TENSE</h1>
+        <p class="hero-subtitle">Interactive English Learning – Grade 7</p>
+
+        <div class="identity-box">
+          <div class="identity-item">
+            <span class="id-icon">👩‍🏫</span>
+            <div>
+              <small>Guru Mata Pelajaran</small>
+              <strong>Ratna Susanty, S.Pd., Gr., M.Pd.</strong>
+            </div>
+          </div>
+          <div class="identity-item">
+            <span class="id-icon">🏫</span>
+            <div>
+              <small>Satuan Pendidikan</small>
+              <strong>SMP IT FAJAR ILAHI</strong>
+            </div>
+          </div>
+          <div class="identity-item">
+            <span class="id-icon">📅</span>
+            <div>
+              <small>Tahun Ajaran</small>
+              <strong>Academic Year 2026–2027</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <button class="btn btn-primary btn-lg" onclick="navigateTo('objectives')">
+            ▶ START LEARNING
+          </button>
+          <a
+            id="btnOpenGoogleDocsHome"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-outline btn-lg"
+            onclick="return openGoogleDocs(event)"
+          >
+            📖 OPEN LEARNING MATERIAL
+          </a>
+        </div>
+      </div>
+
+      <div class="quick-grid">
+        <div class="quick-card" onclick="navigateTo('learn')" tabindex="0" role="button">
+          <span class="q-emoji">📚</span>
+          <h3>Interactive Notes</h3>
+          <p>Pahami rumus, aturan <em>-s/-es</em>, dan kartu aktivitas harian.</p>
+        </div>
+        <div class="quick-card" onclick="navigateTo('practice')" tabindex="0" role="button">
+          <span class="q-emoji">✏️</span>
+          <h3>5 Modes Practice</h3>
+          <p>Latihan pilihan ganda, susun kata, benar/salah, dan menjodohkan.</p>
+        </div>
+        <div class="quick-card" onclick="navigateTo('game')" tabindex="0" role="button">
+          <span class="q-emoji">🎮</span>
+          <h3>5-Level Challenge</h3>
+          <p>Kumpulkan bintang &amp; skor di <em>Simple Present Grammar Challenge</em>.</p>
+        </div>
+        <div class="quick-card" onclick="navigateTo('quiz')" tabindex="0" role="button">
+          <span class="q-emoji">📝</span>
+          <h3>Final Assessment</h3>
+          <p>20 soal evaluasi otomatis tersimpan ke Google Sheets guru.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. LEARNING OBJECTIVES ==================== -->
+    <section id="sec-objectives" class="page-section" aria-labelledby="objTitle">
+      <div class="section-header">
+        <span class="badge-tag">🎯 Capaian &amp; Tujuan Pembelajaran</span>
+        <h2 id="objTitle">Learning Objectives</h2>
+        <p>Panduan kompetensi yang akan kamu kuasai pada bab <strong>Simple Present Tense</strong>.</p>
+      </div>
+
+      <div class="cp-banner">
+        <h3>📌 Capaian Pembelajaran (Kurikulum Merdeka)</h3>
+        <p>“Peserta didik memahami kalimat Simple Present Tense dalam konteks kehidupan sehari-hari.”</p>
+      </div>
+
+      <div class="obj-grid">
+        <div class="obj-card">
+          <div class="obj-num">01</div>
+          <h4>Memahami Fungsi Sosial</h4>
+          <p>Mengidentifikasi penggunaan Simple Present Tense untuk kebiasaan (<em>habits</em>), rutinitas harian (<em>daily routines</em>), dan fakta umum (<em>general truths</em>).</p>
+        </div>
+        <div class="obj-card">
+          <div class="obj-num">02</div>
+          <h4>Mengenali Pola Kata Kerja</h4>
+          <p>Membedakan penggunaan <strong>Verb 1</strong> untuk subjek <em>I, You, We, They</em> serta <strong>Verb 1 + s/es</strong> untuk subjek <em>He, She, It</em>.</p>
+        </div>
+        <div class="obj-card">
+          <div class="obj-num">03</div>
+          <h4>Menyusun Beragam Kalimat</h4>
+          <p>Membentuk kalimat positif (+), negatif (–) dengan <em>do not / does not</em>, dan kalimat tanya (?) dengan <em>Do / Does</em> secara tepat.</p>
+        </div>
+        <div class="obj-card">
+          <div class="obj-num">04</div>
+          <h4>Menerapkan dalam Keseharian</h4>
+          <p>Menceritakan aktivitas sehari-hari serta menggunakan <em>Adverbs of Frequency</em> (<em>always, usually, often, sometimes, rarely, never</em>).</p>
+        </div>
+      </div>
+
+      <div class="section-footer-nav">
+        <a href="#" class="btn btn-outline" onclick="return openGoogleDocs(event)">📖 OPEN LEARNING MATERIAL (Google Docs)</a>
+        <button class="btn btn-primary" onclick="navigateTo('learn')">Lanjut ke Materi 📚 →</button>
+      </div>
+    </section>
+
+    <!-- ==================== 3. LET'S LEARN ==================== -->
+    <section id="sec-learn" class="page-section" aria-labelledby="learnTitle">
+      <div class="section-header">
+        <span class="badge-tag">📚 Interactive Grammar Guide</span>
+        <h2 id="learnTitle">Let's Learn: Simple Present Tense</h2>
+        <p>Klik tab materi di bawah untuk mempelajari setiap bagian secara interaktif.</p>
+      </div>
+
+      <!-- Sub-navigation Tabs Materi -->
+      <div class="learn-tabs" role="tablist" aria-label="Bagian Materi Simple Present Tense">
+        <button class="learn-tab active" role="tab" aria-selected="true" data-tab="pengertian">A. Pengertian</button>
+        <button class="learn-tab" role="tab" aria-selected="false" data-tab="subject">B. Subject</button>
+        <button class="learn-tab" role="tab" aria-selected="false" data-tab="positive">C. Positive (+)</button>
+        <button class="learn-tab" role="tab" aria-selected="false" data-tab="rules">D. Rules V1+s/es</button>
+        <button class="learn-tab" role="tab" aria-selected="false" data-tab="negative">E. Negative (–)</button>
+        <button class="learn-tab" role="tab" aria-selected="false" data-tab="interrogative">F. Interrogative (?)</button>
+        <button class="learn-tab" role="tab" aria-selected="false" data-tab="adverbs">G. Adverbs</button>
+        <button class="learn-tab" role="tab" aria-selected="false" data-tab="routines">H. Daily Routines</button>
+      </div>
+
+      <!-- TAB A: PENGERTIAN -->
+      <div id="tab-pengertian" class="learn-panel active">
+        <div class="card-box">
+          <h3>A. Apa itu Simple Present Tense?</h3>
+          <p><strong>Simple Present Tense</strong> adalah bentuk waktu (<em>tense</em>) dalam bahasa Inggris yang digunakan untuk menyatakan kejadian yang terjadi secara berulang, kebiasaan sehari-hari, dan kebenaran umum.</p>
+          <div class="pill-list">
+            <span class="info-pill">🗓️ Daily activities (aktivitas harian)</span>
+            <span class="info-pill">🔄 Habits (kebiasaan)</span>
+            <span class="info-pill">⏰ Routines (rutinitas)</span>
+            <span class="info-pill">🌍 Facts (fakta)</span>
+            <span class="info-pill">💡 General truths (kebenaran umum)</span>
+          </div>
+          <h4>Contoh Kalimat dalam Kehidupan Siswa:</h4>
+          <div class="example-list">
+            <div class="example-item">
+              <span class="ex-en">1. I <strong>go</strong> to school every day.</span>
+              <span class="ex-id">Saya pergi ke sekolah setiap hari. (Daily activity)</span>
+            </div>
+            <div class="example-item">
+              <span class="ex-en">2. She <strong>studies</strong> English every Monday.</span>
+              <span class="ex-id">Dia (perempuan) belajar Bahasa Inggris setiap Senin. (Routine)</span>
+            </div>
+            <div class="example-item">
+              <span class="ex-en">3. They <strong>play</strong> football after school.</span>
+              <span class="ex-id">Mereka bermain sepak bola sepulang sekolah. (Habit)</span>
+            </div>
+            <div class="example-item">
+              <span class="ex-en">4. The sun <strong>rises</strong> in the east.</span>
+              <span class="ex-id">Matahari terbit di sebelah timur. (General truth)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB B: SUBJECT (KARTU INTERAKTIF) -->
+      <div id="tab-subject" class="learn-panel">
+        <div class="card-box">
+          <h3>B. Subject Pronouns (Klik Kartu Subjek!)</h3>
+          <p>Klik salah satu kartu subjek di bawah ini untuk melihat jenis kata kerjanya dan contoh kalimatnya:</p>
+          <div class="subject-grid" id="subjectGrid">
+            <!-- Diisi otomatis oleh JavaScript -->
+          </div>
+          <div id="subjectOutput" class="interactive-display" aria-live="polite">
+            <span class="display-badge">👆 Klik salah satu subjek di atas</span>
+            <p>Contoh kalimat dan aturan kata kerja akan muncul di sini.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB C: POSITIVE SENTENCE -->
+      <div id="tab-positive" class="learn-panel">
+        <div class="card-box">
+          <h3>C. Positive Sentence (Kalimat Positif)</h3>
+          <div class="formula-split">
+            <div class="formula-card group-plural">
+              <span class="group-label">Kelompok 1 (Tanpa -s/-es)</span>
+              <div class="formula-box">I / You / We / They + <strong>V1</strong> + Object</div>
+              <ul class="clean-list">
+                <li>✅ I <strong>study</strong> English.</li>
+                <li>✅ They <strong>play</strong> football.</li>
+                <li>✅ We <strong>clean</strong> the classroom.</li>
+              </ul>
+            </div>
+            <div class="formula-card group-singular">
+              <span class="group-label">Kelompok 2 (Wajib + s/es)</span>
+              <div class="formula-box">He / She / It + <strong>V1(s/es)</strong> + Object</div>
+              <ul class="clean-list">
+                <li>✅ She <strong>studies</strong> English.</li>
+                <li>✅ He <strong>plays</strong> football.</li>
+                <li>✅ My mother <strong>cooks</strong> rice. <em>(My mother = She)</em></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB D: RULES V1 + S/ES + LATIHAN INTERAKTIF -->
+      <div id="tab-rules" class="learn-panel">
+        <div class="card-box">
+          <h3>D. Aturan Penambahan -s / -es (Untuk He, She, It)</h3>
+          <div class="rules-grid">
+            <div class="rule-card">
+              <h4>1. Umum (+ -s)</h4>
+              <p>Sebagian besar kata kerja cukup ditambah <strong>-s</strong>.</p>
+              <div class="verb-pairs">
+                <span>play → <strong>plays</strong></span>
+                <span>read → <strong>reads</strong></span>
+                <span>eat → <strong>eats</strong></span>
+              </div>
+            </div>
+            <div class="rule-card">
+              <h4>2. Akhiran -ch, -sh, -s, -x, -o (+ -es)</h4>
+              <p>Kata kerja berakhiran bunyi desis atau <em>-o</em> ditambah <strong>-es</strong>.</p>
+              <div class="verb-pairs">
+                <span>watch → <strong>watches</strong></span>
+                <span>go → <strong>goes</strong></span>
+                <span>wash → <strong>washes</strong></span>
+              </div>
+            </div>
+            <div class="rule-card">
+              <h4>3. Konsonan + y (y → -ies)</h4>
+              <p>Huruf <strong>y</strong> setelah huruf mati berubah menjadi <strong>-ies</strong>.</p>
+              <div class="verb-pairs">
+                <span>study → <strong>studies</strong></span>
+                <span>fly → <strong>flies</strong></span>
+                <span>cry → <strong>cries</strong></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mini-drill">
+            <h4>⚡ Latihan Cepat: Ubah V1 menjadi V1+s/es!</h4>
+            <p>Ketik bentuk kata kerja yang benar untuk subjek <strong>He / She</strong>:</p>
+            <div class="drill-row">
+              <span id="drillBaseVerb" class="drill-word">study</span>
+              <span>→</span>
+              <input type="text" id="drillInput" class="form-input drill-input" placeholder="Ketik jawaban..." aria-label="Bentuk V1 tambah s atau es" />
+              <button class="btn btn-primary" onclick="checkRuleDrill()">Cek Jawaban</button>
+              <button class="btn btn-outline" onclick="nextRuleDrill()">Kata Berikutnya ↻</button>
+            </div>
+            <div id="drillFeedback" class="feedback-msg" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB E: NEGATIVE SENTENCE -->
+      <div id="tab-negative" class="learn-panel">
+        <div class="card-box">
+          <h3>E. Negative Sentence (Kalimat Negatif)</h3>
+          <div class="alert-warning">
+            ⚠️ <strong>PENTING!</strong> Setelah <strong>DO NOT (don't)</strong> atau <strong>DOES NOT (doesn't)</strong>, kata kerja kembali ke bentuk dasar <strong>V1</strong> (JANGAN pakai <em>-s/-es</em> lagi!).
+          </div>
+          <div class="formula-split">
+            <div class="formula-card group-plural">
+              <div class="formula-box">I / You / We / They + <strong>do not</strong> + V1</div>
+              <ul class="clean-list">
+                <li>❌ I <strong>do not play</strong> football.</li>
+                <li>❌ They <strong>do not watch</strong> television.</li>
+              </ul>
+            </div>
+            <div class="formula-card group-singular">
+              <div class="formula-box">He / She / It + <strong>does not</strong> + V1</div>
+              <ul class="clean-list">
+                <li>❌ She <strong>does not play</strong> football. <em>(Bukan plays)</em></li>
+                <li>❌ He <strong>does not watch</strong> television. <em>(Bukan watches)</em></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB F: INTERROGATIVE SENTENCE -->
+      <div id="tab-interrogative" class="learn-panel">
+        <div class="card-box">
+          <h3>F. Interrogative Sentence (Kalimat Tanya)</h3>
+          <p>Letakkan <strong>Do</strong> atau <strong>Does</strong> di awal kalimat tanya, dan gunakan <strong>V1</strong> murni.</p>
+          <div class="formula-split">
+            <div class="formula-card group-plural">
+              <div class="formula-box"><strong>Do</strong> + I / you / we / they + V1 ...?</div>
+              <ul class="clean-list">
+                <li>❓ <strong>Do</strong> you <strong>like</strong> English? → <em>Yes, I do / No, I don't.</em></li>
+                <li>❓ <strong>Do</strong> they <strong>play</strong> football? → <em>Yes, they do / No, they don't.</em></li>
+              </ul>
+            </div>
+            <div class="formula-card group-singular">
+              <div class="formula-box"><strong>Does</strong> + he / she / it + V1 ...?</div>
+              <ul class="clean-list">
+                <li>❓ <strong>Does</strong> she <strong>like</strong> English? → <em>Yes, she does / No, she doesn't.</em></li>
+                <li>❓ <strong>Does</strong> he <strong>play</strong> football? → <em>Yes, he does / No, he doesn't.</em></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB G: ADVERBS OF FREQUENCY -->
+      <div id="tab-adverbs" class="learn-panel">
+        <div class="card-box">
+          <h3>G. Adverbs of Frequency (Keterangan Frekuensi)</h3>
+          <p>Menunjukkan seberapa sering suatu aktivitas dilakukan (diletakkan sebelum kata kerja utama):</p>
+          <div class="adverb-bars">
+            <div class="adv-row"><span><strong>Always</strong> (100% – Selalu)</span><div class="adv-bar"><div style="width:100%"></div></div></div>
+            <div class="adv-row"><span><strong>Usually</strong> (85% – Biasanya)</span><div class="adv-bar"><div style="width:85%"></div></div></div>
+            <div class="adv-row"><span><strong>Often</strong> (70% – Sering)</span><div class="adv-bar"><div style="width:70%"></div></div></div>
+            <div class="adv-row"><span><strong>Sometimes</strong> (50% – Kadang-kadang)</span><div class="adv-bar"><div style="width:50%"></div></div></div>
+            <div class="adv-row"><span><strong>Rarely</strong> (20% – Jarang)</span><div class="adv-bar"><div style="width:20%"></div></div></div>
+            <div class="adv-row"><span><strong>Never</strong> (0% – Tidak pernah)</span><div class="adv-bar"><div style="width:5%"></div></div></div>
+          </div>
+          <h4>Contoh Kalimat:</h4>
+          <ul class="clean-list">
+            <li>⭐ I <strong>always</strong> study English.</li>
+            <li>⭐ She <strong>usually</strong> goes to school at 7 a.m.</li>
+            <li>⭐ They <strong>sometimes</strong> play football.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- TAB H: DAILY ROUTINE INTERACTIVE CARDS -->
+      <div id="tab-routines" class="learn-panel">
+        <div class="card-box">
+          <h3>H. Daily Routine Interactive Cards</h3>
+          <p>Klik salah satu kartu aktivitas harian di bawah ini untuk melihat contoh kalimatnya!</p>
+          <div class="routine-grid" id="routineGrid">
+            <!-- Diisi otomatis oleh JavaScript -->
+          </div>
+          <div id="routineOutput" class="interactive-display" aria-live="polite">
+            <span class="display-badge">👆 Klik salah satu kartu aktivitas di atas</span>
+            <p>Kalimat Simple Present Tense &amp; artinya akan ditampilkan di sini.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-footer-nav">
+        <a href="#" class="btn btn-outline" onclick="return openGoogleDocs(event)">📖 OPEN LEARNING MATERIAL</a>
+        <button class="btn btn-primary" onclick="navigateTo('practice')">Lanjut ke Latihan ✏️ →</button>
+      </div>
+    </section>
+
+    <!-- ==================== 4. PRACTICE ==================== -->
+    <section id="sec-practice" class="page-section" aria-labelledby="practiceTitle">
+      <div class="section-header">
+        <span class="badge-tag">✏️ Interactive Exercises</span>
+        <h2 id="practiceTitle">Interactive Practice</h2>
+        <p>Pilih jenis latihan di bawah ini untuk menguji pemahamanmu dengan umpan balik langsung!</p>
+      </div>
+
+      <div class="practice-tabs" role="tablist">
+        <button class="prac-tab active" data-prac="mc">A. Multiple Choice</button>
+        <button class="prac-tab" data-prac="complete">B. Complete Sentence</button>
+        <button class="prac-tab" data-prac="arrange">C. Word Arrangement</button>
+        <button class="prac-tab" data-prac="tf">D. True or False</button>
+        <button class="prac-tab" data-prac="match">E. Matching Game</button>
+      </div>
+
+      <!-- A. MULTIPLE CHOICE -->
+      <div id="prac-mc" class="prac-panel active">
+        <div class="card-box" id="mcContainer"></div>
+      </div>
+
+      <!-- B. COMPLETE THE SENTENCE -->
+      <div id="prac-complete" class="prac-panel">
+        <div class="card-box" id="completeContainer"></div>
+      </div>
+
+      <!-- C. WORD ARRANGEMENT -->
+      <div id="prac-arrange" class="prac-panel">
+        <div class="card-box" id="arrangeContainer"></div>
+      </div>
+
+      <!-- D. TRUE OR FALSE -->
+      <div id="prac-tf" class="prac-panel">
+        <div class="card-box" id="tfContainer"></div>
+      </div>
+
+      <!-- E. MATCHING GAME -->
+      <div id="prac-match" class="prac-panel">
+        <div class="card-box" id="matchContainer"></div>
+      </div>
+
+      <div class="section-footer-nav">
+        <button class="btn btn-outline" onclick="navigateTo('learn')">← Kembali ke Materi</button>
+        <button class="btn btn-primary" onclick="navigateTo('game')">Main Grammar Game 🎮 →</button>
+      </div>
+    </section>
+
+    <!-- ==================== 5. GRAMMAR GAME ==================== -->
+    <section id="sec-game" class="page-section" aria-labelledby="gameTitle">
+      <div class="section-header">
+        <span class="badge-tag">🎮 Gamified Challenge</span>
+        <h2 id="gameTitle">SIMPLE PRESENT GRAMMAR CHALLENGE</h2>
+        <p>Selesaikan 5 level tantangan (masing-masing 5 soal) dan kumpulkan bintang sebanyak-banyaknya!</p>
+      </div>
+
+      <!-- Level Selector & HUD -->
+      <div class="game-hud">
+        <div class="hud-item">
+          <small>Total Score</small>
+          <strong id="gameTotalScore">0</strong>
+        </div>
+        <div class="hud-item">
+          <small>Stars Earned</small>
+          <strong id="gameTotalStars">⭐ 0 / 15</strong>
+        </div>
+        <div class="hud-item">
+          <small>Optional Timer</small>
+          <label class="switch-label">
+            <input type="checkbox" id="gameTimerToggle" onchange="toggleGameTimer()" />
+            <span id="gameTimerDisplay">OFF (30s)</span>
+          </label>
+        </div>
+      </div>
+
+      <div id="gameLevelSelect" class="level-grid">
+        <!-- Diisi oleh JS: Level 1 - Level 5 -->
+      </div>
+
+      <!-- Arena Bermain -->
+      <div id="gameArena" class="card-box hidden">
+        <div class="arena-top">
+          <span id="arenaLevelBadge" class="badge-tag">LEVEL 1</span>
+          <span id="arenaQuestionCount">Soal 1 / 5</span>
+          <span id="arenaTimerBadge" class="timer-pill hidden">⏱️ 30s</span>
+        </div>
+        <div class="progress-track">
+          <div id="arenaProgressBar" class="progress-fill" style="width: 20%"></div>
+        </div>
+        <h3 id="arenaQuestionText" class="arena-q">Pertanyaan game...</h3>
+        <div id="arenaOptions" class="options-grid"></div>
+        <div id="arenaFeedback" class="feedback-msg" aria-live="polite"></div>
+        <div class="arena-actions">
+          <button class="btn btn-outline" onclick="exitGameLevel()">← Pilih Level</button>
+          <button id="arenaNextBtn" class="btn btn-primary hidden" onclick="nextGameQuestion()">Soal Berikutnya →</button>
+        </div>
+      </div>
+
+      <!-- Hasil Per Level -->
+      <div id="gameLevelSummary" class="card-box center-box hidden">
+        <div id="summaryStars" class="big-stars">⭐⭐⭐</div>
+        <h3 id="summaryMotivation">🌟 Excellent!</h3>
+        <p id="summaryDetail">Kamu menjawab 5 dari 5 soal dengan benar!</p>
+        <div class="hero-actions">
+          <button class="btn btn-outline" onclick="exitGameLevel()">Daftar Level</button>
+          <button id="summaryNextLevelBtn" class="btn btn-primary" onclick="playNextUnlockedLevel()">Level Berikutnya →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. FINAL QUIZ ==================== -->
+    <section id="sec-quiz" class="page-section" aria-labelledby="quizTitle">
+      <div class="section-header">
+        <span class="badge-tag">📝 Evaluasi Akhir (20 Soal)</span>
+        <h2 id="quizTitle">Final Quiz: Simple Present Tense</h2>
+        <p>Isi identitasmu dengan benar sebelum memulai 20 soal evaluasi akhir.</p>
+      </div>
+
+      <!-- Form Identitas Siswa -->
+      <div id="quizIntroBox" class="card-box form-card">
+        <h3>📋 Identitas Peserta Didik</h3>
+        <div class="form-group">
+          <label for="studentName">Nama Lengkap *</label>
+          <input type="text" id="studentName" class="form-input" placeholder="Contoh: Ahmad Fauzan" required />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="studentClass">Kelas *</label>
+            <select id="studentClass" class="form-input" required>
+              <option value="">-- Pilih Kelas --</option>
+              <option value="VII-A">VII-A</option>
+              <option value="VII-B">VII-B</option>
+              <option value="VII-C">VII-C</option>
+              <option value="VII-D">VII-D</option>
+              <option value="VII-E">VII-E</option>
+              <option value="VII-F">VII-F</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="studentAbsen">Nomor Absen *</label>
+            <input type="number" id="studentAbsen" class="form-input" min="1" max="50" placeholder="Contoh: 12" required />
+          </div>
+        </div>
+        <div class="info-note">
+          ℹ️ Terdapat <strong>20 soal pilihan ganda</strong> (A, B, C, D). Nilai otomatis dihitung dan dikirim ke <strong>Google Sheets Guru</strong> setelah selesai.
+        </div>
+        <button class="btn btn-primary btn-lg btn-block" onclick="startFinalQuiz()">🚀 MULAI QUIZ SEKARANG</button>
+      </div>
+
+      <!-- Lembar Soal Quiz -->
+      <form id="quizFormBox" class="hidden" onsubmit="submitFinalQuiz(event)">
+        <div class="quiz-sticky-bar">
+          <span id="quizStudentBanner">Siswa: -</span>
+          <span id="quizAnsweredCount">Terjawab: 0 / 20</span>
+        </div>
+        <div id="quizQuestionsList"></div>
+        <div class="card-box center-box">
+          <button type="submit" id="submitQuizBtn" class="btn btn-primary btn-lg">
+            ✅ SELESAI &amp; KIRIM NILAI
+          </button>
+          <p id="quizSyncStatus" class="sync-text"></p>
+        </div>
+      </form>
+    </section>
+
+    <!-- ==================== 7. REFLECTION ==================== -->
+    <section id="sec-reflection" class="page-section" aria-labelledby="reflTitle">
+      <div class="section-header">
+        <span class="badge-tag">💭 Self-Reflection</span>
+        <h2 id="reflTitle">REFLECTION TIME</h2>
+        <p>Tuliskan pengalaman belajarmu hari ini setelah mempelajari Simple Present Tense.</p>
+      </div>
+
+      <form id="reflectionForm" class="card-box form-card" onsubmit="submitReflection(event)">
+        <div class="form-group">
+          <label for="refl1">1. What did you learn today? (Apa yang kamu pelajari hari ini?)</label>
+          <textarea id="refl1" class="form-input" rows="2" placeholder="Tulis jawabanmu di sini..." required></textarea>
+        </div>
+        <div class="form-group">
+          <label for="refl2">2. Which part was easy? (Bagian mana yang menurutmu mudah?)</label>
+          <textarea id="refl2" class="form-input" rows="2" placeholder="Tulis jawabanmu di sini..." required></textarea>
+        </div>
+        <div class="form-group">
+          <label for="refl3">3. Which part was difficult? (Bagian mana yang masih terasa sulit?)</label>
+          <textarea id="refl3" class="form-input" rows="2" placeholder="Tulis jawabanmu di sini..." required></textarea>
+        </div>
+        <div class="form-group">
+          <label for="refl4">4. Can you make a Simple Present Tense sentence? (Tuliskan 1 contoh kalimatmu!)</label>
+          <textarea id="refl4" class="form-input" rows="2" placeholder="Contoh: I always read the Quran after Subuh." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg">💾 SIMPAN REFLEKSI</button>
+        <div id="reflectionFeedback" class="feedback-msg" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <!-- ==================== 8. RESULT ==================== -->
+    <section id="sec-result" class="page-section" aria-labelledby="resTitle">
+      <div class="section-header">
+        <span class="badge-tag">🏆 Capaian Nilai Siswa</span>
+        <h2 id="resTitle">Quiz Result</h2>
+        <p>Ringkasan hasil pengerjaan Final Quiz Simple Present Tense.</p>
+      </div>
+
+      <div id="resultCard" class="card-box result-card">
+        <div class="result-header">
+          <div>
+            <h3 id="resStudentName">Belum Ada Data Quiz</h3>
+            <p id="resStudentMeta">Silakan kerjakan Final Quiz terlebih dahulu pada menu 📝 QUIZ.</p>
+          </div>
+          <span id="resCategoryBadge" class="cat-badge">-</span>
+        </div>
+
+        <div class="score-showcase">
+          <div class="big-score-circle">
+            <span id="resScoreValue">0</span>
+            <small>Nilai Akhir</small>
+          </div>
+          <div class="score-details-grid">
+            <div class="stat-pill correct">
+              <span>✅ Benar</span>
+              <strong id="resCorrect">0</strong>
+            </div>
+            <div class="stat-pill wrong">
+              <span>❌ Salah</span>
+              <strong id="resWrong">0</strong>
+            </div>
+            <div class="stat-pill percent">
+              <span>📊 Persentase</span>
+              <strong id="resPercent">0%</strong>
+            </div>
+            <div class="stat-pill kktp">
+              <span>🎯 Status KKTP (70)</span>
+              <strong id="resKktpStatus">-</strong>
+            </div>
+          </div>
+        </div>
+
+        <div id="resSyncNote" class="info-note">
+          Status Google Sheets: Menunggu pengerjaan quiz.
+        </div>
+
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="navigateTo('reflection')">Isi Reflection Time 💭 →</button>
+          <button class="btn btn-outline" onclick="navigateTo('quiz')">Ulangi Quiz ↻</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 9. TEACHER DASHBOARD ==================== -->
+    <section id="sec-dashboard" class="page-section" aria-labelledby="dashTitle">
+      <div class="section-header">
+        <span class="badge-tag">📊 Rekapitulasi &amp; Monitoring Guru</span>
+        <h2 id="dashTitle">Teacher Dashboard</h2>
+        <p>Monitoring hasil belajar siswa Kelas VII – SMP IT Fajar Ilahi (KKTP = <strong>70</strong>).</p>
+      </div>
+
+      <!-- Tombol Aksi Guru -->
+      <div class="dash-toolbar">
+        <button class="btn btn-primary" onclick="loadDashboardData()">🔄 Refresh Data Google Sheets</button>
+        <a
+          id="btnOpenGoogleSheets"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-sheets"
+          onclick="return openGoogleSheets(event)"
+        >
+          📊 OPEN GOOGLE SHEETS
+        </a>
+        <div class="download-dropdown">
+          <button class="btn btn-excel" onclick="downloadExcel()">📥 DOWNLOAD EXCEL (.xlsx)</button>
+          <button class="btn btn-csv" onclick="downloadCSV()">📥 DOWNLOAD CSV (.csv)</button>
+        </div>
+      </div>
+
+      <div id="dashStatusBanner" class="info-note">
+        Menampilkan data dari penyimpanan lokal &amp; Google Sheets.
+      </div>
+
+      <!-- Kartu Statistik Guru -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <small>Total Siswa (Target)</small>
+          <div class="stat-val-row">
+            <strong id="statTotalSiswa">30</strong>
+            <button class="mini-edit-btn" onclick="editTotalSiswa()" title="Ubah jumlah total siswa kelas">✎</button>
+          </div>
+        </div>
+        <div class="stat-card">
+          <small>Sudah Mengerjakan</small>
+          <strong id="statMengerjakan">0</strong>
+        </div>
+        <div class="stat-card">
+          <small>Nilai Tertinggi</small>
+          <strong id="statTertinggi">0</strong>
+        </div>
+        <div class="stat-card">
+          <small>Nilai Terendah</small>
+          <strong id="statTerendah">0</strong>
+        </div>
+        <div class="stat-card">
+          <small>Nilai Rata-Rata</small>
+          <strong id="statRataRata">0</strong>
+        </div>
+        <div class="stat-card stat-pass">
+          <small>Tuntas (≥ 70)</small>
+          <strong id="statTuntas">0</strong>
+        </div>
+        <div class="stat-card stat-fail">
+          <small>Belum Tuntas (&lt; 70)</small>
+          <strong id="statBelumTuntas">0</strong>
+        </div>
+      </div>
+
+      <!-- Filter Kelas & Tabel Hasil -->
+      <div class="card-box">
+        <div class="table-header-row">
+          <h3>📋 Daftar Hasil Quiz Siswa</h3>
+          <select id="filterKelasDash" class="form-input filter-select" onchange="renderDashboardTable()" aria-label="Filter berdasarkan kelas">
+            <option value="ALL">Semua Kelas</option>
+            <option value="VII-A">VII-A</option>
+            <option value="VII-B">VII-B</option>
+            <option value="VII-C">VII-C</option>
+            <option value="VII-D">VII-D</option>
+            <option value="VII-E">VII-E</option>
+            <option value="VII-F">VII-F</option>
+          </select>
+        </div>
+
+        <div class="table-responsive">
+          <table class="data-table" id="teacherTable">
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Nama Siswa</th>
+                <th>Kelas</th>
+                <th>No. Absen</th>
+                <th>Nilai</th>
+                <th>Benar</th>
+                <th>Salah</th>
+                <th>Persentase</th>
+                <th>Kategori</th>
+                <th>Status KKTP</th>
+                <th>Waktu Pengerjaan</th>
+              </tr>
+            </thead>
+            <tbody id="teacherTableBody">
+              <tr>
+                <td colspan="11" class="empty-cell">Belum ada data siswa yang mengerjakan quiz.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-content">
+      <p class="footer-title">Created for English Learning</p>
+      <p><strong>Ratna Susanty, S.Pd., Gr., M.Pd.</strong></p>
+      <p>SMP IT FAJAR ILAHI • Academic Year 2026–2027</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
